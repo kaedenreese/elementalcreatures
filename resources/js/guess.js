@@ -221,8 +221,6 @@ window.addEventListener('load', async () => {
     if(raw_card_number < 100) raw_card_number = '0' + raw_card_number;
     if(raw_card_number < 10) raw_card_number = '00' + raw_card_number;
 
-    console.log(raw_card_number);
-
     data.card_number = raw_card_number;
 
     // Get card hints
@@ -319,8 +317,19 @@ window.addEventListener('load', async () => {
     guess_button.addEventListener('click', (e) => {
         e.preventDefault();
 
+        // Check for typed responses
+        const guess_value = document.getElementById('search').value.toLowerCase();
+        let guessed_card = null;
+        Compendium.forEach((card) => {
+            const cardName = card.name.toLowerCase();
+            if(cardName == guess_value) {
+                guessed_card = card.number;
+            }
+        });
+
+        if(guessed_card != null) data.guessed_card_number = guessed_card;
+
         // Is this the right guess?
-        console.log(card.number, data.guessed_card_number);
         if(data.card_number == data.guessed_card_number) {
             doWinner();
             return;

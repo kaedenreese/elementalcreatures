@@ -13,7 +13,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="An easy-to-learn trading card game that pits decks of creatures against each other to boost their power to victory." />
-    <title>Creature Challenge | {{ env('APP_NAME') }} - {{ env('APP_TAG') }}</title>
+    <title>Creature Challenge | {{ config('app.name') }} - {{ config('app.tag') }}</title>
     <link rel="icon" href="/favicon.png" type="image/x-icon">
     @vite(['resources/css/challenge.css'])
     @vite(['resources/js/guess.js'])
