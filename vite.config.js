@@ -17,7 +17,9 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/js/gallery.js',
                 'resources/js/live.js',
-                'resources/css/retailers.css'
+                'resources/js/guess.js',
+                'resources/css/retailers.css',
+                'resources/css/challenge.css'
             ],
             refresh: true,
             fonts: [

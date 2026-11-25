@@ -44,6 +44,7 @@ Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery');
 Route::view('/contactus', 'contactus')->name('contactus');
 Route::post('/contactus', ContactUsController::class)->name('doContactus');
 Route::view('/thankyou', 'thankyou')->name('thankyou');
+Route::view('/challenge', 'guess')->name('challenge');
 
 Route::get('/api/cards', CardController::class);
 Route::get('/api/tcg-arena', function() {

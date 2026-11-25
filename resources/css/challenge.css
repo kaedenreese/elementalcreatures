@@ -1,0 +1,124 @@
+:root {
+    --bg-color: rgb(29, 29, 29);
+    --link-color: rgb(98, 98, 240);
+    --link-hover-color: rgb(163, 163, 248);
+    --fg-color: rgb(51, 51, 51);
+    --text-color: rgb(230, 230, 230);
+    --muted-text-color: rgb(150, 150, 150);
+    --search-include: rgb(71, 194, 71);
+    --search-exclude: rgb(189, 31, 31);
+}
+
+body {
+    border: 0;
+    padding: 10px;
+    margin : 0;
+    background-color: var(--bg-color);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: var(--text-color);
+    font-size: 18px;
+    background-image: url(/public/images/background.webp);
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    background-attachment: fixed;
+}
+
+h1 {
+    text-align: center;
+}
+
+@media (max-width: 799px) {
+    h1 {
+        font-size: 18px;
+    }
+}
+
+nav a, #guess {
+    display: inline-block;
+    padding: 5px;
+    background-color: var(--link-color);
+    border-radius: 5px;
+    border: 2px solid transparent;
+    color: white;
+    text-decoration: none;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+nav a:hover, nav a:focus, #guess:hover, #guess:focus {
+    border-color: var(--muted-text-color);
+}
+
+.puzzle-header {
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted-text-color);
+}
+
+.card-wrapper {
+    width: 250px;
+    margin: 0 auto;
+}
+
+.card {
+    width: 100%;
+    height: auto;
+}
+
+.gradient-bar {
+    height: 2px;
+    background: linear-gradient(110deg, #f9f065, #d85044);
+    width: 80%;
+    margin: 0 auto;
+}
+
+.box-wrapper {
+    max-width: 250px;
+    margin: 0 auto;
+}
+
+.box-wrapper input {
+    display: block;
+    background-color: var(--fg-color);
+    border: 0;
+    padding: 5px;
+    color: white;
+    width: 240px;
+}
+
+.results {
+    background-color: var(--fg-color);
+    position: relative;
+    bottom: -2px;
+    left: 0;
+    width: 250px;
+    display: none;
+}
+
+.result-item {
+    font-size: 14px;
+    margin-bottom: 3px;
+    padding: 3px;
+}
+
+.result-item:hover, .result-item:focus {
+    background-color: var(--muted-text-color);
+}
+
+#search {
+    margin-bottom: 5px;
+}
+
+.hint {
+    background-color: var(--link-color);
+    width: 240px;
+    margin: 0 auto;
+    padding: 5px;
+    margin-bottom: 3px;
+    cursor: pointer;
+    display: none;
+    font-size: 14px;
+}
+
+#guesses_tally {
+    text-align: center;
+}
