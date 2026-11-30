@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable(['name', 'card_set_id', 'power', 'level', 'effect', 'number', 'effect_type_id', 'species_id', 'notes'])]
+#[Fillable(['name', 'card_set_id', 'power', 'level', 'effect', 'number', 'effect_type_id', 'species_id'])]
 class Card extends Model
 {
     public function elements(): BelongsToMany
