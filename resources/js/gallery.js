@@ -1,4 +1,5 @@
 import { KaedenFetcher } from "./KaedenFetcher.js";
+import moment from "moment";
 
 window.addEventListener('load', () => {
     App.init();
@@ -271,13 +272,35 @@ class Gallery {
                     cardWrapper.appendChild(cardEffect);
                     cardWrapper.appendChild(cardTopRow);
 
-                    /*cardTopRow.appendChild(cardLevel);
-                    cardTopRow.appendChild(cardPower);
+                    if(card.rulings.length != 0) {
+                        const notesWrapper = document.createElement('div');
+                        notesWrapper.classList.add('card-notes-wrapper');
 
-                    cardWrapper.appendChild(cardTopRow);
-                    cardWrapper.appendChild(cardEffect);
-                    cardWrapper.appendChild(cardEffect);
-                    cardWrapper.appendChild(cardNumber);*/
+                        const notesPadding = document.createElement('div');
+                        notesPadding.classList.add('notes-padding');
+
+                        const notesTitle = document.createElement('p');
+                        notesTitle.innerText = 'Rulings';
+                        notesTitle.classList.add('card-effect-type');
+                        notesPadding.appendChild(notesTitle);
+                        card.rulings.forEach((ruling) => {
+                            const rulingDate = document.createElement('p');
+                            const date = moment.utc(ruling.updated_at);
+                            rulingDate.innerText = date.format('YYYY/MM/DD');
+
+                            const rulingBox = document.createElement('div');
+                            rulingBox.classList.add('ruling-text');
+                            rulingBox.innerHTML = ruling.text;
+                            rulingBox.classList.add('card-notes');
+
+                            notesPadding.appendChild(rulingDate);
+                            notesPadding.appendChild(rulingBox);
+                        });
+
+                        notesWrapper.appendChild(notesPadding);
+                        cardWrapper.appendChild(notesWrapper);
+                    }
+
                     gallery.appendChild(cardWrapper);
                 });
 
@@ -307,6 +330,7 @@ class Gallery {
                 cardwrapper.addEventListener('click', () => {
                     const dialog = document.getElementById('card_display');
                     const cardImage = document.getElementById('card_image');
+                    const cardRulings = document.getElementById('card_rulings');
                     const fullsizePath = '/images/cards/sets/' + card.card_set_id + '/fullsize/';
 
                     cardImage.innerHTML = '';
@@ -316,6 +340,36 @@ class Gallery {
                     newImage.classList.add('img-fit');
 
                     cardImage.appendChild(newImage);
+                    cardRulings.innerHTML = '';
+
+                    if(card.rulings.length != 0) {
+                        const notesWrapper = document.createElement('div');
+                        notesWrapper.classList.add('card-notes-wrapper');
+
+                        const notesPadding = document.createElement('div');
+                        notesPadding.classList.add('notes-padding');
+
+                        const notesTitle = document.createElement('p');
+                        notesTitle.innerText = 'Rulings';
+                        notesTitle.classList.add('card-effect-type');
+                        notesPadding.appendChild(notesTitle);
+                        card.rulings.forEach((ruling) => {
+                            const rulingDate = document.createElement('p');
+                            const date = moment.utc(ruling.updated_at);
+                            rulingDate.innerText = date.format('YYYY/MM/DD');
+
+                            const rulingBox = document.createElement('div');
+                            rulingBox.classList.add('ruling-text');
+                            rulingBox.innerHTML = ruling.text;
+                            rulingBox.classList.add('card-notes');
+
+                            notesPadding.appendChild(rulingDate);
+                            notesPadding.appendChild(rulingBox);
+                        });
+
+                        notesWrapper.appendChild(notesPadding);
+                        cardRulings.appendChild(notesWrapper);
+                    }
 
                     dialog.showModal();
                 });

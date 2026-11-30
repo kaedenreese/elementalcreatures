@@ -64,8 +64,7 @@ class CardController extends Controller
             'power' => 'required|integer',
             'effect' => 'required|string|max:1024',
             'number' => 'required|integer',
-            'level' => 'required|integer',
-            'notes' => 'nullable|string|max:2048'
+            'level' => 'required|integer'
         ]);
 
         $validated['card_set_id'] = $request->card_set_id;
@@ -134,8 +133,7 @@ class CardController extends Controller
             'number' => 'required|integer',
             'level' => 'required|integer',
             'species_id' => 'required|integer',
-            'effect_type_id' => 'required|integer',
-            'notes' => 'nullable|string|max:2048'
+            'effect_type_id' => 'required|integer'
         ]);
 
         $card = Card::findOrFail($id);

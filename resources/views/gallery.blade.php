@@ -17,6 +17,7 @@
 <div id="wrapper">
     <dialog closedby="any" id="card_display">
         <div id="card_image"></div>
+        <div id="card_rulings"></div>
         <button class="close-dialog">Close</button>
     </dialog>
 

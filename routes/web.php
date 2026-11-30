@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\EffectTypeController;
 use App\Http\Controllers\Admin\ElementController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\RetailerController as AdminRetailerController;
+use App\Http\Controllers\Admin\RulingController;
 use App\Http\Controllers\Admin\SpeciesController;
 use App\Http\Controllers\Api\CardController;
 use App\Http\Controllers\Auth\AuthController;
@@ -115,4 +116,5 @@ Route::name('admin.')->prefix('admin')->middleware('auth')->group(function() {
         Route::resource('cards', AdminCardController::class);
         Route::resource('species', SpeciesController::class);
         Route::resource('contactus', AdminContactUsController::class);
+        Route::resource('rulings', RulingController::class);
 });

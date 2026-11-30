@@ -7,6 +7,7 @@ use App\Models\CardElement;
 use App\Models\CardSet;
 use App\Models\Species;
 use Exception;
+use Golonka\BBCode\BBCodeParser;
 use Illuminate\Http\Request;
 
 class CardController extends Controller
@@ -38,6 +39,8 @@ class CardController extends Controller
                 catch (Exception $e) {
                     return response()->json(['message' => $e->getMessage()]);
                 }
+
+                $card['rulings'] = $card->rulings;
             }
 
             $return_body[$i] = [

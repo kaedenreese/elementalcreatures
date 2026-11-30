@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CardElement;
 use App\Models\CardSet;
 use App\Models\Species;
+use Golonka\BBCode\BBCodeParser;
 use Illuminate\Http\Request;
 
 class GalleryController extends Controller

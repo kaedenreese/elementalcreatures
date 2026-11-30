@@ -134,3 +134,28 @@ input[type="textbox"] {
 .gallery-element-wrapper {
     height: 50px;
 }
+
+.card-notes-wrapper {
+    width: 95%;
+    max-width: 500px;
+    margin: 0 auto;
+    font-size: 14px;
+    background-color: rgba(22, 22, 22, 1);
+    border: 1px solid gray;
+}
+
+.notes-padding {
+    padding: 10px;
+}
+
+.notes-padding p {
+    margin-bottom: 3px;
+    font-weight: bold;
+    color: white;
+}
+
+.card-notes {
+    color: rgb(202, 202, 202);
+    margin-bottom: 10px;
+    font-size: 12px;
+}
