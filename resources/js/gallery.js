@@ -286,7 +286,7 @@ class Gallery {
                         card.rulings.forEach((ruling) => {
                             const rulingDate = document.createElement('p');
                             const date = moment.utc(ruling.updated_at);
-                            rulingDate.innerText = date.format('YYYY/MM/DD');
+                            rulingDate.innerText = date.format('MM/DD/YYYY');
 
                             const rulingBox = document.createElement('div');
                             rulingBox.classList.add('ruling-text');
@@ -356,7 +356,7 @@ class Gallery {
                         card.rulings.forEach((ruling) => {
                             const rulingDate = document.createElement('p');
                             const date = moment.utc(ruling.updated_at);
-                            rulingDate.innerText = date.format('YYYY/MM/DD');
+                            rulingDate.innerText = date.format('MM/DD/YYYY');
 
                             const rulingBox = document.createElement('div');
                             rulingBox.classList.add('ruling-text');

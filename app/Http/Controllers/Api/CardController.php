@@ -17,6 +17,7 @@ class CardController extends Controller
         // Fetch all cards by set
         $cardsets = CardSet::where('public', '1')->get();
         $return_body = [];
+        $BBCodeParser = new BBCodeParser();
         for($i = 0; $i < sizeof($cardsets); $i++) {
             $cards = $cardsets[$i]->cards;
             foreach($cards as $card) {
@@ -41,6 +42,10 @@ class CardController extends Controller
                 }
 
                 $card['rulings'] = $card->rulings;
+
+                foreach($card['rulings'] as $ruling) {
+                    $ruling['text'] = $BBCodeParser->parse($ruling->text);
+                }
             }
 
             $return_body[$i] = [
