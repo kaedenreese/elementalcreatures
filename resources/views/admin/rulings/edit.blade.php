@@ -29,6 +29,11 @@
                 @endif
                 <button type="submit" class="site-button">Save</button>
             </form>
+            <form method="post" action="{{ route('admin.rulings.destroy', ['ruling' => $ruling->id]) }}" onsubmit="return confirm('Are you sure you want to delete this ruling?');">
+                @csrf
+                @method('delete')
+                <button type="submit" class="site-button">Delete</button>
+            </form>
         </div>
     </main>
     <script>

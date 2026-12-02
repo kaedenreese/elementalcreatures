@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\CardElement;
 use App\Models\CardSet;
 use App\Models\Species;
+use DateTime;
 use Exception;
 use Golonka\BBCode\BBCodeParser;
 use Illuminate\Http\Request;
@@ -44,6 +45,8 @@ class CardController extends Controller
                 $card['rulings'] = $card->rulings;
 
                 foreach($card['rulings'] as $ruling) {
+                    $date = new DateTime($ruling->updated_at);
+                    $ruling['updated_at'] = $date->format('Y-m-d');
                     $ruling['text'] = $BBCodeParser->parse($ruling->text);
                 }
             }

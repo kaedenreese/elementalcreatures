@@ -16,7 +16,7 @@
                 <p>There are no rulings to show yet</p>
             @endif
             @foreach ($rulings as $ruling)
-                <p><span class="cardset_label">{{ $ruling->card['name'] }}</span> <a href="{{ route('admin.rulings.edit', ['ruling' => $ruling->id])  }}">{{ $ruling->updated_at }} UTC</a></p>
+                <p><span class="cardset_label">{{ $ruling->card['name'] }} ({{ $ruling->card->card_set->name }})</span> {{ $ruling->updated_at }} UTC <a href="{{ route('admin.rulings.edit', ['ruling' => $ruling->id])  }}">Edit</a></p>
             @endforeach
         </div>
     </main>
