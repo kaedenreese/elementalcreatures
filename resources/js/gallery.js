@@ -1,6 +1,27 @@
 import { KaedenFetcher } from "./KaedenFetcher.js";
 import moment from "moment";
 
+const cardEffectObject = {
+    'ascend': 'To move a Creature from your Discard to your <b>Sideline</b>. This is not considered "playing" a card.',
+    'bounce': 'To return an opponent\'s Creature from play to its owner\'s hand.',
+    'descend': 'To move a Creature <b>you control</b> from your <b>Sideline</b> to the Discard.',
+    'destroy': 'To remove a Creature from play by placing it in its owner\'s Discard.',
+    'disarm': 'To remove a Creature\'s Effect. DISARMED Creatures are treated as if they no longer have an Effect.',
+    'evolve': 'To LEVEL UP a Creature into another Creature of the same Species. When a creature EVOLVES, the new Creature enters play with (+1) Power Counters equal to the Power of the returned Creature.',
+    'exert': 'To move a Creature <b>you control</b> from your <b>Sideline</b> to your <b>Frontline</b>',
+    'intimidate': 'To move an opponent\'s Creature from their <b>Frontline</b> to their <b>Sideline</b>',
+    'level up': 'To play a Level 2 or higher Creature to your <b>Frontline</b> by returning a Creature of 1 level lower from your <b>Sideline</b> to your hand. This is not considered WITHDRAWING a Creature.',
+    'mutate': 'To LEVEL UP a Creature into a Creature of a different Species.',
+    'neutralize': 'To render a Creature unable to contribute towards its owner\'s total Power. NEUTRALIZED Creatures are also DISARMED, cannot have or gain Power Counters, and still REST at the end of the Round.',
+    'rest': 'To move a Creature from your <b>Frontline</b> to your <b>Sideline</b>. When a creature RESTS, it is no longer NEUTRALIZED or DISARMED and all (-1) Power Counters are removed.',
+    'restore': 'To remove the DISARMED and NEUTRALIZED statuses from a Creature.',
+    'retreat': 'To move a Creature <b>you control</b> from your <b>Frontline</b> to your <b>Sideline</b>.',
+    'taunt': 'To move an opponent\'s Creature from their <b>Sideline</b> to their <b>Frontline</b>.',
+    'teleport': 'To shuffle a Creature into its owner\'s Deck.',
+    'venture': 'Look at the specified number of cards from the top of your deck, then put any number on top and the rest on the bottom in any order.',
+    'withdraw': 'To return a Creature <b>you control</b> from play to your hand.'
+};
+
 window.addEventListener('load', () => {
     App.init();
 });
@@ -228,7 +249,10 @@ class Gallery {
                     elementList.classList.add('flex-center');
                     elementList.style.marginBottom = '10px';
 
+                    const elementNameArray = [];
+
                     card.elements.forEach((element) => {
+                        elementNameArray.push(element.name);
                         const index = element.id - 1;
                         //if(index == 7) return;
                         //console.log(index);
@@ -271,6 +295,40 @@ class Gallery {
                     cardWrapper.appendChild(cardEffectType);
                     cardWrapper.appendChild(cardEffect);
                     cardWrapper.appendChild(cardTopRow);
+
+                    const cardInfoWrapper = document.createElement('div');
+                    cardInfoWrapper.classList.add('card-notes-wrapper');
+
+                    const notesPadding = document.createElement('div');
+                    notesPadding.classList.add('notes-padding');
+
+                    const notesTitle = document.createElement('p');
+                    notesTitle.innerText = 'Notes';
+                    notesTitle.classList.add('card-effect-type');
+                    notesPadding.appendChild(notesTitle);
+
+                    const notesList = document.createElement('ul');
+                    notesList.classList.add('ruling-text', 'card-notes');
+                    const elementListItem = document.createElement('li');
+                    elementListItem.style.marginBottom = '1rem';
+                    elementListItem.innerText = 'Elements: ' + elementNameArray.join(', ');
+                    notesList.appendChild(elementListItem);
+
+                    const cardText = card.effect.toLowerCase();
+                    Object.keys(cardEffectObject).forEach((effect) => {
+                        if(cardText.includes(effect)) {
+                            const capitalizeFirstLetter = effect.charAt(0).toUpperCase() + effect.slice(1);
+                            const effectListItem = document.createElement('li');
+                            effectListItem.style.marginBottom = '1rem';
+                            effectListItem.innerHTML = `${capitalizeFirstLetter}: ${cardEffectObject[effect]}`;
+                            notesList.appendChild(effectListItem);
+                        }
+                    });
+
+                    notesPadding.appendChild(notesList);
+                    cardInfoWrapper.style.marginBottom = '1rem';
+                    cardInfoWrapper.appendChild(notesPadding);
+                    cardWrapper.appendChild(cardInfoWrapper);
 
                     if(card.rulings.length != 0) {
                         const notesWrapper = document.createElement('div');
@@ -326,6 +384,12 @@ class Gallery {
                 image.alt = card.name;
                 image.loading = 'lazy';
 
+                const elementNameArray = [];
+
+                card.elements.forEach((element) => {
+                    elementNameArray.push(element.name);
+                });
+
                 cardwrapper.appendChild(image);
                 cardwrapper.addEventListener('click', () => {
                     const dialog = document.getElementById('card_display');
@@ -341,6 +405,36 @@ class Gallery {
 
                     cardImage.appendChild(newImage);
                     cardRulings.innerHTML = '';
+                    
+                    const notesPadding = document.createElement('div');
+                    notesPadding.classList.add('notes-padding');
+
+                    const notesTitle = document.createElement('p');
+                    notesTitle.innerText = 'Notes';
+                    notesTitle.classList.add('card-effect-type');
+                    notesPadding.appendChild(notesTitle);
+
+                    const notesList = document.createElement('ul');
+                    notesList.classList.add('ruling-text', 'card-notes');
+                    const elementListItem = document.createElement('li');
+                    elementListItem.style.marginBottom = '1rem';
+                    elementListItem.innerText = 'Elements: ' + elementNameArray.join(', ');
+                    notesList.appendChild(elementListItem);
+
+                    const cardText = card.effect.toLowerCase();
+                    Object.keys(cardEffectObject).forEach((effect) => {
+                        if(cardText.includes(effect)) {
+                            const capitalizeFirstLetter = effect.charAt(0).toUpperCase() + effect.slice(1);
+                            const effectListItem = document.createElement('li');
+                            effectListItem.style.marginBottom = '1rem';
+                            effectListItem.innerHTML = `${capitalizeFirstLetter}: ${cardEffectObject[effect]}`;
+                            notesList.appendChild(effectListItem);
+                        }
+                    });
+
+                    notesPadding.appendChild(notesList);
+                    notesPadding.style.marginBottom = '1rem';
+                    cardRulings.appendChild(notesPadding);
 
                     if(card.rulings.length != 0) {
                         const notesWrapper = document.createElement('div');

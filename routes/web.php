@@ -21,13 +21,15 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     // Select two random cards to load
-    $random_cards = Card::where('card_set_id', 2)->inRandomOrder()->limit(2)->get();
+    /*$random_cards = Card::where('card_set_id', 2)->inRandomOrder()->limit(2)->get();
     $card_one = $random_cards[0]->number;
     $card_two = $random_cards[1]->number;
     if($card_one < 100) $card_one = '0' . $card_one;
     if($card_one < 10) $card_one = '0' . $card_one;
     if($card_two < 100) $card_two = '0' . $card_two;
-    if($card_two < 10) $card_two = '0' . $card_two;
+    if($card_two < 10) $card_two = '0' . $card_two;*/
+    $card_one = '';
+    $card_two = '';
     return view('home', ['cards' => [$card_one, $card_two]]);
 })->name('home');
 

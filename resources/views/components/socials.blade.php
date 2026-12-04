@@ -1,5 +1,5 @@
 
-            <div id="socials">
+            <div id="socials" style="margin-top: 25px;">
                 <div>Connect With Us!</div>
                 <div><a href="https://discord.gg/E76nDNQ339" target="_blank"><img src="{{ asset('images/socials/discord.webp') }}" alt="Discord" class="social-icon"></a></div>
                 <div><a href="https://www.facebook.com/ElementalCreaturesTCG" target="_blank"><img src="{{ asset('images/socials/facebook.webp') }}" alt="Facebook" class="social-icon"></a></div>
