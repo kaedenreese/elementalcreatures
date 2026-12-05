@@ -433,6 +433,8 @@ class Gallery {
                     });
 
                     notesPadding.appendChild(notesList);
+                    notesPadding.style.maxWidth = '500px';
+                    notesPadding.style.margin = '0 auto';
                     notesPadding.style.marginBottom = '1rem';
                     cardRulings.appendChild(notesPadding);
 
